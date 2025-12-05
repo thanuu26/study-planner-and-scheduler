@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>To‑Do</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Times New Roman", serif;
+      background-color: #e3d8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      padding: 40px 40px 60px;
+      position: relative;
+    }
+
+    /* TO‑DO title pill */
+    .title-pill {
+      margin: 0 auto 40px;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 12px 60px;
+      font-size: 20px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+      width: fit-content;
+    }
+
+    /* main white card */
+    .card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 26px 24px 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+    }
+
+    /* top add‑tasks bar */
+    .add-bar {
+      width: 100%;
+      background: #d8cce8;
+      border-radius: 999px;
+      border: 1px solid #7e6f96;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .add-bar input {
+      border: none;
+      background: transparent;
+      flex: 1;
+      font-size: 18px;
+      outline: none;
+      color: #4b3f68;
+    }
+
+    .add-bar button {
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 14px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    }
+
+    .add-bar span.placeholder {
+      width: 100%;
+      text-align: center;
+      font-size: 18px;
+      color: #4b3f68;
+    }
+
+    /* tasks list area */
+    .tasks {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      background: #f5f2ff;
+    }
+
+    .task.finished {
+      opacity: 0.6;
+    }
+
+    .task input[type="checkbox"] {
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+
+    .task-text {
+      flex: 1;
+      font-size: 16px;
+      color: #3d3554;
+    }
+
+    .task-text.finished {
+      text-decoration: line-through;
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .task-actions button {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+    }
+
+    .btn-edit { background: #ffffff; }
+    .btn-delete { background: #ff6b6b; color: #ffffff; }
+
+    /* back button bottom‑right */
+    .back-btn {
+      position: absolute;
+      right: 40px;
+      bottom: 10px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="title-pill">TO‑DO</div>
+
+    <div class="card">
+      <!-- add tasks bar -->
+      <div class="add-bar">
+        <input
+          id="taskInput"
+          type="text"
+          placeholder="ADD TASKS"
+        />
+        <button id="addTaskBtn">Add</button>
+      </div>
+
+      <!-- tasks list -->
+      <div class="tasks" id="tasksContainer"></div>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='dashboard.html'">
+      Back to dashboard
+    </button>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const addTaskBtn = document.getElementById("addTaskBtn");
+    const tasksContainer = document.getElementById("tasksContainer");
+
+    let todos = JSON.parse(localStorage.getItem("todosData") || "[]");
+
+    function saveTodos() {
+      localStorage.setItem("todosData", JSON.stringify(todos));
+    }
+
+    function renderTodos() {
+      tasksContainer.innerHTML = "";
+      if (todos.length === 0) {
+        const p = document.createElement("p");
+        p.textContent = "No tasks yet. Add something above!";
+        p.style.fontSize = "14px";
+        p.style.color = "#7b6f94";
+        p.style.marginTop = "4px";
+        tasksContainer.appendChild(p);
+        return;
+      }
+
+      todos.forEach(todo => {
+        const row = document.createElement("div");
+        row.className = "task" + (todo.finished ? " finished" : "");
+        row.dataset.id = todo.id;
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!todo.finished;
+        cb.addEventListener("change", () => toggleFinished(todo.id));
+
+        const textSpan = document.createElement("span");
+        textSpan.className =
+          "task-text" + (todo.finished ? " finished" : "");
+        textSpan.textContent = todo.text;
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "btn-edit";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => editTodo(todo.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-delete";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => deleteTodo(todo.id));
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        row.appendChild(cb);
+        row.appendChild(textSpan);
+        row.appendChild(actions);
+
+        tasksContainer.appendChild(row);
+      });
+    }
+
+    function addTodo() {
+      const text = taskInput.value.trim();
+      if (!text) return;
+
+      todos.push({
+        id: Date.now(),
+        text,
+        finished: false
+      });
+      saveTodos();
+      renderTodos();
+      taskInput.value = "";
+      taskInput.focus();
+    }
+
+    function toggleFinished(id) {
+      const idx = todos.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      todos[idx].finished = !todos[idx].finished;
+      saveTodos();
+      renderTodos();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter(t => t.id !== id);
+      saveTodos();
+      renderTodos();
+    }
+
+    function editTodo(id) {
+      const idx = todos.findIndex(t => t.id === id);
+      if (idx === -1) return;
+
+      const newText = prompt("Edit task:", todos[idx].text);
+      if (newText === null) return; // cancel
+      const trimmed = newText.trim();
+      if (!trimmed) return;
+
+      todos[idx].text = trimmed;
+      saveTodos();
+      renderTodos();
+    }
+
+    addTaskBtn.addEventListener("click", addTodo);
+    taskInput.addEventListener("keyup", (e) => {
+      if (e.key === "Enter") addTodo();
+    });
+
+    renderTodos();
+  </script>
+</body>
+</html>

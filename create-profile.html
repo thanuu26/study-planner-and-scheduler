@@ -1,0 +1,299 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Profile</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Times New Roman", serif;
+      background-color: #e3d8f0;         /* same page background */
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .outer {
+      background: #ffffff;               /* white frame */
+      padding: 60px;
+      width: 90%;
+      max-width: 900px;
+    }
+
+    .title-bar {
+      background: #d6c4eb;              /* lavender header */
+      text-align: center;
+      font-size: 32px;
+      letter-spacing: 3px;
+      padding: 16px 0;
+      margin-bottom: 30px;
+    }
+
+    .form-box {
+      background: #d6c4eb;              /* lavender body */
+      padding: 40px 60px 50px;
+      margin: 0 auto;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      margin: 16px 0;
+      font-size: 18px;
+    }
+
+    .field-row label {
+      width: 170px;
+    }
+
+    .field-row input,
+    .field-row select {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: #f3f3f3;
+      font-size: 16px;
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary {
+      background: #181818;
+      color: #ffffff;
+    }
+
+    .small-note {
+      font-size: 13px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="outer">
+    <div class="title-bar">CREATE PROFILE</div>
+
+    <div class="form-box">
+      <form id="profileForm">
+        <div class="field-row">
+          <label for="fullName">FULL NAME:</label>
+          <input id="fullName" type="text" required />
+        </div>
+
+        <div class="field-row">
+          <label for="email">EMAIL:</label>
+          <input id="email" type="email" required />
+        </div>
+
+        <div class="field-row">
+          <label for="newUsername">USERNAME:</label>
+          <input id="newUsername" type="text" required />
+        </div>
+
+        <div class="field-row">
+          <label for="newPassword">PASSWORD:</label>
+          <input id="newPassword" type="password" required />
+        </div>
+
+        <!-<div class="field-row">
+          <label for="bio">BIO:</label>
+          <input id="bio" type="text" placeholder="Tell us something about you" />
+        </div> -->
+
+       <!---- <div class="actions">
+          <button type="submit" class="btn-pill btn-primary">SAVE PROFILE</button>
+          <button type="button" class="btn-pill" onclick="window.location.href='login.html'">
+            BACK TO LOGIN
+          </button>
+        </div>
+
+        <p class="small-note">~.~</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("profileForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const profile = {
+        fullName: document.getElementById("fullName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        username: document.getElementById("newUsername").value.trim(),
+        password: document.getElementById("newPassword").value.trim(),
+        bio: document.getElementById("bio").value.trim()
+      };
+
+      // simple demo: store data in localStorage
+      localStorage.setItem("demoProfile", JSON.stringify(profile));
+      alert("Profile created! You can now log in.");
+
+      // go back to login page
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Profile</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Times New Roman", serif;
+      background-color: #e3d8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .outer {
+      background: #ffffff;
+      padding: 60px;
+      width: 90%;
+      max-width: 900px;
+    }
+
+    .title-bar {
+      background: #d6c4eb;
+      text-align: center;
+      font-size: 32px;
+      letter-spacing: 3px;
+      padding: 16px 0;
+      margin-bottom: 30px;
+    }
+
+    .form-box {
+      background: #d6c4eb;
+      padding: 40px 60px 50px;
+      margin: 0 auto;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      margin: 16px 0;
+      font-size: 18px;
+    }
+
+    .field-row label {
+      width: 170px;
+    }
+
+    .field-row input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: #f3f3f3;
+      font-size: 16px;
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary {
+      background: #181818;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="outer">
+    <div class="title-bar">CREATE PROFILE</div>
+
+    <div class="form-box">
+      <!-- IMPORTANT: id must be profileForm -->
+      <form id="profileForm">
+        <div class="field-row">
+          <label for="fullName">FULL NAME:</label>
+          <input id="fullName" type="text" required />
+        </div>
+        <div class="field-row">
+          <label for="newUsername">USERNAME:</label>
+          <input id="newUsername" type="text" required />
+        </div>
+
+        <div class="field-row">
+          <label for="newPassword">PASSWORD:</label>
+          <input id="newPassword" type="password" required />
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-pill btn-primary">SAVE PROFILE</button>
+          <button type="button" class="btn-pill" onclick="window.location.href='login.html'">
+            BACK TO LOGIN
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT MUST BE AFTER THE FORM -->
+  <script>
+    const form = document.getElementById("profileForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // stop default page reload
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const username = document.getElementById("newUsername").value.trim();
+      const password = document.getElementById("newPassword").value.trim();
+            if (!fullName||!username || !password) {
+        alert("Please fill in all required fields.");
+        return;
+      }
+
+      const profile = { fullName,username, password };
+
+      localStorage.setItem("demoProfile", JSON.stringify(profile));
+      localStorage.setItem("loginUsername", username);
+      localStorage.setItem("loginPassword", password);
+
+      alert("Profile created! You can now log in.");
+      console.log("profile page loaded");
+      
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Schedule</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Times New Roman", serif;
+      background-color: #e3d8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wrapper {
+      width: 130%;
+      max-width: 110px;
+      max-width: 1580px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 32px 30px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .side-panel {
+      background: #f2e8ff;
+      border-radius: 18px;
+      padding: 16px 14px;
+      font-size: 14px;
+    }
+
+    .side-panel h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .side-panel label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .side-panel input,
+    .side-panel select {
+      width: 100%;
+      padding: 6px 8px;
+      border: none;
+      background: #ffffff;
+      font-size: 13px;
+    }
+
+    .main { padding-left: 6px; }
+
+    .title {
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th, td { padding: 8px 10px; }
+
+    thead th { background: #f5ecff; }
+
+    tbody tr:nth-child(odd) { background: #f7f2ff; }
+    tbody tr:nth-child(even) { background: #eadfff; }
+
+    .btn-small {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .btn-small.danger { background: #ff6b6b; color: #ffffff; }
+    .btn-small.success { background: #7bcf7b; color: #ffffff; }
+
+    .buttons {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pill-btn {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+
+    .pill-btn.primary { background: #181818; color: #ffffff; }
+
+    .event-row {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .event-row input[type="text"] {
+      padding: 6px 8px;
+      border: none;
+      background: #f5ecff;
+      flex: 1;
+    }
+
+    .event-row input[type="date"] {
+      padding: 6px 8px;
+      border: none;
+      background: #f5ecff;
+    }
+
+    .events-panel {
+      margin-top: 20px;
+      background: #f5ecff;
+      border-radius: 16px;
+      padding: 12px 14px 10px;
+    }
+
+    .events-title {
+      font-size: 15px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .event-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+
+    .event-text { margin-bottom: 4px; }
+
+    .event-date {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .event-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .event-card.finished {
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <!-- left control panel -->
+      <div class="side-panel">
+        <h3>NEW CLASS</h3>
+        <label for="daySelect">Day</label>
+        <select id="daySelect">
+          <option>Mon</option><option>Tue</option><option>Wed</option>
+          <option>Thu</option><option>Fri</option><option>Sat</option>
+        </select>
+
+        <label for="timeInput">Time</label>
+        <input id="timeInput" type="text" placeholder="10:00 - 11:00" />
+
+        <label for="subjectInput">Subject</label>
+        <input id="subjectInput" type="text" placeholder="Maths" />
+
+        <label for="roomInput">Room</label>
+        <input id="roomInput" type="text" placeholder="101" />
+
+        <button class="pill-btn primary" style="margin-top:12px;" id="addBtn">
+          Add to schedule
+        </button>
+      </div>
+
+      <!-- right timetable -->
+      <div class="main">
+        <div class="title">SCHEDULE</div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>DAY</th>
+              <th>TIME</th>
+              <th>SUBJECT</th>
+              <th>ROOM</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody">
+            <!-- rows added by JS -->
+          </tbody>
+        </table>
+
+        <!-- events and reminders -->
+        <div class="event-row">
+          <input id="eventInput" type="text" placeholder="New event (e.g., test on Friday)" />
+          <input id="eventDateInput" type="date" />
+          <button class="btn-small" id="addEventBtn">Add event</button>
+        </div>
+        <div class="event-row">
+          <input id="reminderInput" type="text" placeholder="New reminder (e.g., submit assignment)" />
+          <button class="btn-small" id="addReminderBtn">Add reminder</button>
+        </div>
+
+        <div class="buttons">
+          <button class="pill-btn" id="clearBtn">Clear schedule</button>
+          <button class="pill-btn" onclick="window.location.href='dashboard.html'">
+            Back to dashboard
+          </button>
+        </div>
+
+        <!-- Upcoming events grid -->
+        <div class="events-panel">
+          <div class="events-title">UPCOMING EVENTS</div>
+          <div class="events-grid" id="eventsGrid">
+            <!-- event cards added by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bodyEl = document.getElementById("scheduleBody");
+    const daySelect = document.getElementById("daySelect");
+    const timeInput = document.getElementById("timeInput");
+    const subjectInput = document.getElementById("subjectInput");
+    const roomInput = document.getElementById("roomInput");
+
+    const eventInput = document.getElementById("eventInput");
+    const eventDateInput = document.getElementById("eventDateInput");
+    const reminderInput = document.getElementById("reminderInput");
+    const eventsGrid = document.getElementById("eventsGrid");
+
+    // ---------- STORAGE HELPERS ----------
+    function getScheduleFromStorage() {
+      const stored = localStorage.getItem("scheduleData");
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function saveScheduleToStorage(rows) {
+      localStorage.setItem("scheduleData", JSON.stringify(rows));
+    }
+
+    function getEvents() {
+      const s = localStorage.getItem("scheduleEvents");
+      return s ? JSON.parse(s) : [];
+    }
+
+    function saveEvents(events) {
+      localStorage.setItem("scheduleEvents", JSON.stringify(events));
+    }
+
+    function getReminders() {
+      const s = localStorage.getItem("scheduleReminders");
+      return s ? JSON.parse(s) : [];
+    }
+
+    function saveReminders(reminders) {
+      localStorage.setItem("scheduleReminders", JSON.stringify(reminders));
+    }
+
+    // ---------- RENDER TABLE ----------
+    function renderTable() {
+      const rows = getScheduleFromStorage();
+      bodyEl.innerHTML = "";
+      rows.forEach((item, index) => addRowToTable(item, index));
+    }
+
+    function addRowToTable(item, index) {
+      const tr = document.createElement("tr");
+      tr.dataset.index = index; // for delete
+      tr.innerHTML = `
+        <td>${item.day}</td>
+        <td>${item.time}</td>
+        <td>${item.subject}</td>
+        <td>${item.room}</td>
+        <td><button class="btn-small danger">Delete</button></td>
+      `;
+      bodyEl.appendChild(tr);
+    }
+
+    // ---------- RENDER UPCOMING EVENTS GRID ----------
+    function renderEventsGrid() {
+      const events = getEvents();
+      eventsGrid.innerHTML = "";
+
+      if (events.length === 0) {
+        eventsGrid.innerHTML = "<div class='event-card'>No events yet.</div>";
+        return;
+      }
+
+      events.forEach(ev => {
+        const card = document.createElement("div");
+        card.className = "event-card";
+        if (ev.finished) card.classList.add("finished");
+
+        const text = document.createElement("div");
+        text.className = "event-text";
+        text.textContent = ev.text;
+
+        const date = document.createElement("div");
+        date.className = "event-date";
+        const when = ev.date ? new Date(ev.date) : new Date(ev.createdAt || Date.now());
+        date.textContent = "Date: " + when.toLocaleDateString();
+
+        const actions = document.createElement("div");
+        actions.className = "event-actions";
+
+        const finishBtn = document.createElement("button");
+        finishBtn.className = "btn-small success";
+        finishBtn.textContent = ev.finished ? "Finished" : "Finish";
+        finishBtn.disabled = !!ev.finished;
+        finishBtn.addEventListener("click", () => markEventFinished(ev.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-small danger";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => deleteEvent(ev.id));
+
+        actions.appendChild(finishBtn);
+        actions.appendChild(delBtn);
+
+        card.appendChild(text);
+        card.appendChild(date);
+        card.appendChild(actions);
+        eventsGrid.appendChild(card);
+      });
+    }
+
+    // ---------- EVENT OPERATIONS ----------
+    function markEventFinished(id) {
+      const events = getEvents();
+      const idx = events.findIndex(e => e.id === id);
+      if (idx !== -1) {
+        events[idx].finished = true;
+        saveEvents(events);
+        renderEventsGrid();
+      }
+    }
+
+    function deleteEvent(id) {
+      const events = getEvents().filter(e => e.id !== id);
+      saveEvents(events);
+      renderEventsGrid();
+    }
+
+    // ---------- ADD CLASS ----------
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const item = {
+        day: daySelect.value,
+        time: timeInput.value.trim(),
+        subject: subjectInput.value.trim(),
+        room: roomInput.value.trim()
+      };
+
+      if (!item.time || !item.subject) {
+        alert("Please enter at least time and subject.");
+        return;
+      }
+
+      const rows = getScheduleFromStorage();
+      rows.push(item);
+      saveScheduleToStorage(rows);
+      renderTable();
+
+      timeInput.value = "";
+      subjectInput.value = "";
+      roomInput.value = "";
+    });
+
+    // ---------- CLEAR ALL ----------
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      if (!confirm("Clear entire schedule?")) return;
+      localStorage.removeItem("scheduleData");
+      renderTable();
+    });
+
+    // ---------- DELETE SINGLE ROW ----------
+    bodyEl.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("danger")) return;
+
+      const rowEl = e.target.closest("tr");
+      const index = Number(rowEl.dataset.index);
+
+      const rows = getScheduleFromStorage();
+      rows.splice(index, 1); // remove that item
+      saveScheduleToStorage(rows);
+      renderTable();
+    });
+
+    // ---------- EVENTS & REMINDERS ----------
+    document.getElementById("addEventBtn").addEventListener("click", () => {
+      const text = eventInput.value.trim();
+      const dateValue = eventDateInput.value; // yyyy-mm-dd
+      if (!text) return;
+
+      const events = getEvents();
+      events.push({
+        id: Date.now(),          // simple unique id
+        text,
+        date: dateValue || null,
+        createdAt: Date.now(),
+        finished: false
+      });
+      saveEvents(events);
+      renderEventsGrid();
+      alert("Event saved!");
+      eventInput.value = "";
+      eventDateInput.value = "";
+    });
+
+    document.getElementById("addReminderBtn").addEventListener("click", () => {
+      const text = reminderInput.value.trim();
+      if (!text) return;
+      const reminders = getReminders();
+      reminders.push({ text, createdAt: Date.now() });
+      saveReminders(reminders);
+      alert("Reminder saved!");
+      reminderInput.value = "";
+    });
+
+    // initial load
+    renderTable();
+    renderEventsGrid();
+  </script>
+</body>
+</html>

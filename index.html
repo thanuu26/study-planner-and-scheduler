@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Get Started</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #dec9f5;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body {
+  background-color: #e3d8f0;
+  background-image: url("heart.png");
+  background-repeat: no-repeat;     /* stops tiling */
+  background-position: center center;
+  background-size: cover;  
+  background-position: center 50%;          /* fill screen, crop if needed */
+}
+
+      body{
+    font-family: "Times New Roman", serif;
+  background-color: #e3d8f0;
+  background-image: url(heart.jpg) ;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+    .card { text-align: center; }
+    .pixel-cat {
+      width: 140px; height: 140px;
+      margin: 0 auto 40px;
+      background: #f7f5f9;
+      border-radius: 8px;
+      position: relative;
+      image-rendering: pixelated;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .pixel-cat::before,
+    .pixel-cat::after {
+      content: "";
+      position: absolute;
+      background: #eeeaf5;
+    }
+    .pixel-cat::before {
+      width: 40px; height: 40px;
+      top: -18px; left: 10px;
+      border-radius: 4px;
+    }
+    .pixel-cat::after {
+      width: 40px; height: 40px;
+      top: -18px; right: 10px;
+      border-radius: 4px;
+    }
+    .eye {
+      position: absolute;
+      width: 10px; height: 12px;
+      background: #4b2a80;
+      top: 55px;
+      border-radius: 2px;
+    }
+    .eye.left { left: 45px; }
+    .eye.right { right: 45px; }
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid #4b2a80;
+    }
+    .sparkle.small { width: 8px; height: 8px; top: 20px; left: 20px; }
+    .sparkle.big { width: 14px; height: 14px; top: 25px; right: 25px; }
+
+    .btn {
+      margin-top: 20px;
+      padding: 16px 60px;
+      border-radius: 999px;
+      border: none;
+      background-color: #ffffff;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+      background-color: #f3ecff;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="pixel-cat">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="sparkle small"></div>
+      <div class="sparkle big"></div>
+    </div>
+
+    <button class="btn" id="startBtn">GET STARTED</button>
+  </div>
+
+  <script>
+    const btn = document.getElementById("startBtn");
+
+    btn.addEventListener("click", () => {
+      // Redirect to login page
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

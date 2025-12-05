@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Profile</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Times New Roman", serif;
+      background-color: #e3d8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .wrapper {
+      width: 90%;
+      max-width: 980px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 26px 36px 32px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .labels { font-size: 20px; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .row span.label { width: 150px; }
+
+    .row input {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      background: #e3e3e3;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.1);
+      font-size: 16px;
+    }
+
+    .photo-box {
+      background: #e3e3e3;
+      height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      color: #333;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .photo-box input { display: none; }
+
+    .upload-label { cursor: pointer; z-index: 2; }
+
+    .change-btn {
+      margin-top: 10px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    }
+
+    .buttons-top {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .pill-btn {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+
+    .pill-btn.primary {
+      background: #181818;
+      color: #ffffff;
+    }
+
+    .buttons-bottom {
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .buttons-bottom .pill-btn {
+      font-size: 16px;
+      padding: 12px 34px;
+    }
+
+    /* notification toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 30px;
+      transform: translateX(-50%);
+      background: #ffffff;
+      color: #333;
+      padding: 10px 24px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-6px);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <div class="labels">
+        <div class="row">
+          <span class="label">NAME:</span>
+          <input id="nameInput" type="text" />
+        </div>
+        <div class="row">
+          <span class="label">YEAR:</span>
+          <input id="yearInput" type="text" />
+        </div>
+        <div class="row">
+          <span class="label">UNIVERSITY:</span>
+          <input id="univInput" type="text" />
+        </div>
+        <div class="row">
+          <span class="label">DATE OF BIRTH:</span>
+          <input id="dobInput" type="text" placeholder="DD/MM/YYYY" />
+        </div>
+      </div>
+
+      <div class="photo-box" id="photoBox">
+        <label class="upload-label">
+          UPLOAD IMAGE
+          <input type="file" id="photoInput" accept="image/*" />
+        </label>
+        <button type="button" class="change-btn" id="changeImgBtn">
+          Change image
+        </button>
+      </div>
+
+      <div class="buttons-top">
+        <button class="pill-btn primary" id="saveBtn">Save profile</button>
+      </div>
+    </div>
+
+    <div class="buttons-bottom">
+      <button class="pill-btn" id="resetBtn">Reset profile</button>
+      <button class="pill-btn" onclick="window.location.href='dashboard.html'">
+        Back to dashboard
+      </button>
+    </div>
+  </div>
+
+  <!-- toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const nameInput = document.getElementById("nameInput");
+    const yearInput = document.getElementById("yearInput");
+    const univInput = document.getElementById("univInput");
+    const dobInput = document.getElementById("dobInput");
+    const photoInput = document.getElementById("photoInput");
+    const photoBox = document.getElementById("photoBox");
+    const changeImgBtn = document.getElementById("changeImgBtn");
+    const toast = document.getElementById("toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function loadProfile() {
+      const stored = localStorage.getItem("demoProfile");
+      if (!stored) return;
+
+      const p = JSON.parse(stored);
+      nameInput.value = p.fullName || "";
+      yearInput.value = p.year || "";
+      univInput.value = p.university || "";
+      dobInput.value = p.dob || "";
+
+      if (p.photoDataUrl) {
+        photoBox.style.backgroundImage = `url(${p.photoDataUrl})`;
+        photoBox.style.backgroundSize = "cover";
+        photoBox.style.backgroundPosition = "center";
+        photoBox.querySelector(".upload-label").textContent = "";
+      }
+    }
+
+    loadProfile();
+
+    changeImgBtn.addEventListener("click", () => {
+      photoInput.click();
+    });
+
+    photoInput.addEventListener("change", function () {
+      const file = this.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        photoBox.style.backgroundImage = `url(${dataUrl})`;
+        photoBox.style.backgroundSize = "cover";
+        photoBox.style.backgroundPosition = "center";
+        photoBox.querySelector(".upload-label").textContent = "";
+
+        const stored = localStorage.getItem("demoProfile");
+        let p = stored ? JSON.parse(stored) : {};
+        p.photoDataUrl = dataUrl;
+        localStorage.setItem("demoProfile", JSON.stringify(p));
+        showToast("Profile image updated");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const fullName = nameInput.value.trim();
+      const year = yearInput.value.trim();
+      const university = univInput.value.trim();
+      const dob = dobInput.value.trim();
+
+      if (!fullName) {
+        showToast("Please enter your name");
+        return;
+      }
+
+      let photoDataUrl = null;
+      const existing = localStorage.getItem("demoProfile");
+      if (existing) {
+        const old = JSON.parse(existing);
+        if (old.photoDataUrl) photoDataUrl = old.photoDataUrl;
+      }
+
+      const profile = { fullName, year, university, dob, photoDataUrl };
+      localStorage.setItem("demoProfile", JSON.stringify(profile));
+
+      const storedUsername = localStorage.getItem("loginUsername");
+      if (!storedUsername) {
+        localStorage.setItem("loginUsername", fullName);
+        localStorage.setItem("loginPassword", "pass123");
+        showToast("Profile created");
+      } else {
+        showToast("Profile saved");
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem("demoProfile");
+      localStorage.removeItem("loginUsername");
+      localStorage.removeItem("loginPassword");
+      nameInput.value = "";
+      yearInput.value = "";
+      univInput.value = "";
+      dobInput.value = "";
+      photoBox.style.backgroundImage = "";
+      photoBox.querySelector(".upload-label").textContent = "UPLOAD IMAGE";
+      showToast("Profile reset");
+    });
+  </script>
+</body>
+</html>
+

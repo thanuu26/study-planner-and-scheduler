@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+  font-family: "Times New Roman", serif;
+  background-color: #e3d8f0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: url("purple.png") 8 8,auto;
+    }
+    .outer {
+      background: #ffffff;
+      padding: 60px;
+      width: 90%;
+      max-width: 900px;
+    }
+
+    .login-box {
+      background: #d6c4eb;
+      padding: 40px 60px 50px;
+      margin: 0 auto;
+    }
+
+    .login-title {
+      background: #d6c4eb;
+      text-align: center;
+      font-size: 36px;
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      font-size: 20px;
+    }
+
+    .field-row label {
+      width: 150px;
+    }
+
+    .field-row input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: #f3f3f3;
+      font-size: 16px;
+    }
+
+    .cta-row {
+      margin-top: 30px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .btn-login {
+      background: #181818;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="outer">
+    <div class="login-title">LOGIN</div>
+
+    <div class="login-box">
+      <form id="loginForm">
+        <div class="field-row">
+          <label for="username">USERNAME:</label>
+          <input id="username" type="text" />
+        </div>
+
+        <div class="field-row">
+          <label for="password">PASSWORD:</label>
+          <input id="password" type="password" />
+        </div>
+
+        <div class="cta-row">
+          <button type="submit" class="btn-pill btn-login">LOGIN</button>
+
+          <button
+            type="button"
+            class="btn-pill"
+            onclick="window.location.href='create-profile.html'">
+            CREATE NEW ACCOUNT
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  const form = document.getElementById("loginForm");
+
+  // default credentials that always work
+  const DEFAULT_USERNAME = "thanu";
+  const DEFAULT_PASSWORD = "2626";
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const usernameInput = document.getElementById("username").value.trim();
+    const passwordInput = document.getElementById("password").value.trim();
+
+    if (!usernameInput || !passwordInput) {
+      alert("Please enter both username and password.");
+      return;
+    }
+
+    // credentials from created profile (if any)
+    const storedUsername = localStorage.getItem("loginUsername");
+    const storedPassword = localStorage.getItem("loginPassword");
+
+    const matchesStored =
+      storedUsername && storedPassword &&
+      usernameInput === storedUsername &&
+      passwordInput === storedPassword;
+
+    const matchesDefault =
+      usernameInput === DEFAULT_USERNAME &&
+      passwordInput === DEFAULT_PASSWORD;
+
+    if (matchesStored || matchesDefault) {
+      window.location.href = "loading.html";
+    } else {
+      alert("Incorrect username or password.");
+    }
+  });
+</script>
+
+</body>
+</html>
+

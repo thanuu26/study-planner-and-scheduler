@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #e3d8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Times New Roman", serif;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 70px 90px;
+      text-align: center;
+    }
+
+    .card {
+      cursor: pointer;
+    }
+
+    .heart-img {
+      width: 170px;
+      height: auto;
+      margin: 0 auto 20px;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .label {
+      font-size: 20px;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <!-- EDIT PROFILE -->
+    <div class="card" onclick="window.location.href='ID.html'">
+      <img src="purple.png" alt="Edit profile" class="heart-img" />
+      <div class="label">EDIT PROFILE</div>
+    </div>
+
+    <!-- CREATE SCHEDULE -->
+    <div class="card" onclick="window.location.href='Create schedule.html'">
+      <img src="purple.png" alt="Create schedule" class="heart-img" />
+      <div class="label">CREATE SCHEDULE</div>
+    </div>
+
+    <!-- COURSES -->
+    <div class="card" onclick="window.location.href='courses.html'">
+      <img src="purple.png" alt="Courses" class="heart-img" />
+      <div class="label">COURSES</div>
+    </div>
+
+    <!-- TO‑DO LIST -->
+    <div class="card" onclick="window.location.href='to-dolist.html'">
+      <img src="purple.png" alt="To‑Do" class="heart-img" />
+      <div class="label">TO‑DO</div>
+    </div>
+  </div>
+</body>
+</html>
